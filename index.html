@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monteiro & Associados — Advocacia Empresarial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1d3461;
+    --gold: #b8963e;
+    --gold-light: #d4af5a;
+    --gold-pale: #f0e6cc;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --text-dark: #0a1628;
+    --text-mid: #4a5568;
+    --text-light: #8a9ab5;
+    --border: rgba(10,22,40,0.1);
+    --border-gold: rgba(184,150,62,0.3);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --radius: 4px;
+    --radius-lg: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    z-index: 9999;
+    transition: width 0.1s linear;
+  }
+
+  /* ─── NAVBAR ─── */
+  #navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+
+  #navbar.scrolled {
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 0.875rem 2rem;
+    border-bottom: 1px solid rgba(184,150,62,0.15);
+  }
+
+  .nav-logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+
+  .nav-logo-main {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+
+  .nav-logo-sub {
+    font-size: 0.62rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .btn-nav {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius);
+    font-size: 0.78rem !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.25s !important;
+    cursor: pointer;
+  }
+
+  .btn-nav:hover {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    color: var(--white);
+  }
+
+  /* Hamburger */
+  #hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+
+  #hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--white);
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+
+  #hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  #hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  #hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* Side Drawer */
+  #side-drawer {
+    position: fixed;
+    top: 0; right: -100%;
+    width: min(320px, 85vw);
+    height: 100vh;
+    background: var(--navy);
+    border-left: 1px solid rgba(184,150,62,0.2);
+    z-index: 800;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 5rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  #side-drawer.open { right: 0; }
+
+  #drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 750;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  #drawer-overlay.open { display: block; opacity: 1; }
+
+  .drawer-link {
+    display: block;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: color 0.2s;
+  }
+
+  .drawer-link:hover { color: var(--gold-light); }
+
+  .drawer-cta {
+    margin-top: 1.5rem;
+    display: block;
+    text-align: center;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.85rem;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .drawer-cta:hover { background: var(--gold-light); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 2rem 4rem;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(184,150,62,0.05) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(184,150,62,0.05) 80px);
+  }
+
+  .hero-accent {
+    position: absolute;
+    top: -20%;
+    right: -5%;
+    width: 55vw;
+    height: 110vh;
+    background: radial-gradient(ellipse at center, rgba(184,150,62,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 3rem;
+  }
+
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 2.25rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+  }
+
+  .hero-stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(184,150,62,0.15);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .hero-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(184,150,62,0.35);
+    transform: translateX(4px);
+  }
+
+  .hero-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-card-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-card-text {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* ─── LOGOS BAR ─── */
+  #logos {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .logos-label {
+    text-align: center;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .logos-track {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .logo-item {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #c5c5c5;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  .logo-item:hover { color: var(--navy-light); }
+
+  /* ─── SECTION COMMONS ─── */
+  section {
+    padding: 5rem 2rem;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 540px;
+    font-weight: 300;
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ─── AREAS ─── */
+  #areas { background: var(--cream); }
+
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .area-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+  }
+
+  .area-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .area-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(10,22,40,0.08);
+    border-color: var(--border-gold);
+  }
+
+  .area-card:hover::before { transform: scaleX(1); }
+
+  .area-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    color: var(--gold);
+    font-size: 1.25rem;
+  }
+
+  .area-name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .area-desc {
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .area-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    color: var(--gold);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: gap 0.2s;
+  }
+
+  .area-link:hover { gap: 0.7rem; }
+
+  /* ─── DIFERENCIAIS ─── */
+  #diferenciais { background: var(--navy); }
+  #diferenciais .section-title { color: var(--white); }
+  #diferenciais .section-subtitle { color: rgba(255,255,255,0.55); }
+
+  .diferenciais-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .diferencial-item {
+    background: rgba(10,22,40,0.95);
+    padding: 2.5rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .diferencial-item:hover { background: rgba(29,52,97,0.6); }
+
+  .diferencial-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 600;
+    color: rgba(184,150,62,0.15);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .diferencial-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .diferencial-desc {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── DEPOIMENTOS ─── */
+  #depoimentos { background: var(--cream); }
+
+  .testimonials-slider {
+    position: relative;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .testimonials-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .testimonial-slide {
+    min-width: 100%;
+    padding: 0 0.5rem;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    max-width: 750px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .testimonial-quote {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    color: var(--gold-pale);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .testimonial-text {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--navy);
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .testimonial-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--navy-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .testimonial-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--navy);
+  }
+
+  .testimonial-role {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 0.15rem;
+  }
+
+  .testimonial-stars {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .slider-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--navy);
+    transition: all 0.2s;
+  }
+
+  .slider-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .slider-dots {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .slider-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .slider-dot.active {
+    background: var(--gold);
+    width: 20px;
+    border-radius: 3px;
+  }
+
+  /* ─── FAQ ─── */
+  #faq { background: var(--white); }
+
+  .faq-list { margin-top: 3rem; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 0;
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--navy);
+    transition: color 0.2s;
+    user-select: none;
+    gap: 1rem;
+  }
+
+  .faq-question:hover { color: var(--gold); }
+
+  .faq-icon {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--text-light);
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .faq-item.open .faq-icon {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--white);
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    font-size: 0.925rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    padding-bottom: 1.5rem;
+  }
+
+  /* ─── SÓCIOS ─── */
+  #socios { background: var(--cream); }
+
+  .socios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .socio-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .socio-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(10,22,40,0.08);
+  }
+
+  .socio-photo {
+    height: 240px;
+    background: var(--navy-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .socio-initials {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    opacity: 0.6;
+  }
+
+  .socio-photo-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(10,22,40,0.8), transparent);
+  }
+
+  .socio-body { padding: 1.5rem; }
+
+  .socio-name {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+
+  .socio-role {
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .socio-bio {
+    font-size: 0.875rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .socio-oab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+  }
+
+  /* ─── CTA FINAL ─── */
+  #cta-final {
+    background: var(--navy);
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta-final::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(184,150,62,0.1) 0%, transparent 60%);
+  }
+
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  /* ─── CONTATO ─── */
+  #contato { background: var(--white); }
+
+  .contato-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .contato-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contato-info-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contato-info-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 0.25rem;
+  }
+
+  .contato-info-value {
+    font-size: 0.9rem;
+    color: var(--navy);
+    font-weight: 400;
+  }
+
+  .form-row {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+  }
+
+  .form-input, .form-textarea {
+    font-family: var(--sans);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184,150,62,0.1);
+  }
+
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .btn-submit {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-submit:hover { background: var(--navy-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060e1a;
+    color: rgba(255,255,255,0.4);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ─── WHATSAPP BTN ─── */
+  #whatsapp-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 700;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse 2.5s infinite;
+  }
+
+  #whatsapp-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+    animation: none;
+  }
+
+  #whatsapp-btn svg { width: 28px; height: 28px; fill: white; }
+
+  .whatsapp-badge {
+    position: absolute;
+    top: -2px; right: -2px;
+    width: 18px; height: 18px;
+    background: #e53e3e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: white;
+    font-family: var(--sans);
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.35); }
+    50% { box-shadow: 0 4px 32px rgba(37,211,102,0.6), 0 0 0 8px rgba(37,211,102,0.08); }
+  }
+
+  /* ─── MOBILE ACTION BAR ─── */
+  #mobile-action-bar {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--navy);
+    border-top: 1px solid rgba(184,150,62,0.2);
+    z-index: 600;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .mobile-action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .mobile-call {
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .mobile-whatsapp {
+    background: #25D366;
+    color: var(--white);
+  }
+
+  /* ─── MODAL ─── */
+  #modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  #modal-overlay.open { display: flex; }
+
+  #modal {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-header {
+    background: var(--navy);
+    padding: 1.75rem 2rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .modal-subtitle {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.35rem;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255,255,255,0.5);
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 0.25rem;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--white); }
+
+  .modal-body { padding: 1.75rem 2rem; }
+
+  .modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .modal-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .modal-select, .modal-input {
+    font-family: var(--sans);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: var(--text-dark);
+    outline: none;
+    width: 100%;
+    transition: border-color 0.2s;
+  }
+
+  .modal-select:focus, .modal-input:focus {
+    border-color: var(--gold);
+  }
+
+  .modal-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem;
+    border-radius: var(--radius);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .modal-btn:hover { background: var(--gold-light); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .section-header { grid-template-columns: 1fr; }
+    .diferenciais-grid { grid-template-columns: 1fr; }
+    .contato-grid { grid-template-columns: 1fr; }
+    .socios-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  }
+
+  @media (max-width: 768px) {
+    #navbar { padding: 1rem 1.25rem; }
+    #navbar.scrolled { padding: 0.75rem 1.25rem; }
+    .nav-links { display: none; }
+    #hamburger { display: flex; }
+    #whatsapp-btn { bottom: 5.5rem; right: 1rem; }
+    #mobile-action-bar { display: flex; }
+    section { padding: 3.5rem 1.25rem; }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .areas-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .hero-stats .hero-stat:last-child { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-main">Monteiro & Associados</span>
+    <span class="nav-logo-sub">Advocacia Empresarial</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#areas">Áreas de Atuação</a></li>
+    <li><a href="#socios">Sobre</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="#" class="btn-nav" id="btn-agendar-nav">Agendar Consulta</a></li>
+  </ul>
+  <button id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- SIDE DRAWER -->
+<div id="drawer-overlay"></div>
+<div id="side-drawer">
+  <a href="#areas" class="drawer-link">Áreas de Atuação</a>
+  <a href="#socios" class="drawer-link">Sobre o Escritório</a>
+  <a href="#depoimentos" class="drawer-link">Depoimentos</a>
+  <a href="#faq" class="drawer-link">FAQ</a>
+  <a href="#contato" class="drawer-link">Contato</a>
+  <a href="#" class="drawer-cta" id="btn-agendar-drawer">Agendar Consulta Gratuita</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">Advocacia de Excelência</div>
+      <h1 class="hero-title">
+        Defendemos seus<br>
+        direitos com <em>precisão</em><br>
+        e estratégia.
+      </h1>
+      <p class="hero-desc">
+        Mais de 20 anos protegendo empresas e pessoas com soluções jurídicas modernas, transparentes e eficazes. Nosso compromisso é com o seu resultado.
+      </p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" id="btn-agendar-hero">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Falar com Especialista
+        </a>
+        <a href="#areas" class="btn-outline">
+          Ver Áreas de Atuação
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">+2.400</span>
+          <span class="hero-stat-label">Casos Resolvidos</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">20+</span>
+          <span class="hero-stat-label">Anos de Experiência</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">98%</span>
+          <span class="hero-stat-label">Clientes Satisfeitos</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-icon">⚖️</div>
+        <div class="hero-card-title">Consultoria Empresarial</div>
+        <div class="hero-card-text">Assessoria jurídica preventiva para proteger sua empresa de riscos legais.</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🏛️</div>
+        <div class="hero-card-title">Contencioso Estratégico</div>
+        <div class="hero-card-text">Representação especializada em litígios complexos com foco em resultados.</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">📋</div>
+        <div class="hero-card-title">Compliance & Governança</div>
+        <div class="hero-card-text">Implementação de programas de conformidade e gestão de riscos corporativos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS BAR -->
+<div id="logos">
+  <p class="logos-label">Empresas que confiam no nosso trabalho</p>
+  <div class="logos-track">
+    <span class="logo-item">Grupo Nexus</span>
+    <span class="logo-item">Construtora Viva</span>
+    <span class="logo-item">FinTech Brasil</span>
+    <span class="logo-item">Pharmed S.A.</span>
+    <span class="logo-item">Agro Capital</span>
+    <span class="logo-item">OAB/PR</span>
+    <span class="logo-item">IBRADEMP</span>
+  </div>
+</div>
+
+<!-- ÁREAS DE EXPERTISE -->
+<section id="areas">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Especialidades</div>
+        <h2 class="section-title">Áreas de<br>Expertise Jurídica</h2>
+      </div>
+      <p class="section-subtitle">Atuamos com profundidade em áreas estratégicas do direito, oferecendo soluções sob medida para cada necessidade.</p>
+    </div>
+    <div class="areas-grid">
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="area-name">Direito Empresarial</div>
+        <div class="area-desc">Assessoria completa para abertura, estruturação e proteção de empresas. Contratos, fusões, aquisições e reestruturações societárias.</div>
+        <a href="#contato" class="area-link">Saiba mais →</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="area-name">Direito Civil</div>
+        <div class="area-desc">Resolução de conflitos patrimoniais, contratos civis, responsabilidade civil e defesa dos seus direitos em qualquer esfera.</div>
+        <a href="#contato" class="area-link">Saiba mais →</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="area-name">Direito Tributário</div>
+        <div class="area-desc">Planejamento tributário, defesas em processos fiscais, recuperação de créditos e compliance fiscal para sua empresa crescer.</div>
+        <a href="#contato" class="area-link">Saiba mais →</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="area-name">Direito do Trabalho</div>
+        <div class="area-desc">Defesa de empregados e empregadores, reclamações trabalhistas, negociações coletivas e consultoria em relações do trabalho.</div>
+        <a href="#contato" class="area-link">Saiba mais →</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="area-name">Direito Imobiliário</div>
+        <div class="area-desc">Compra, venda e locação de imóveis, regularização fundiária, due diligence imobiliária e contratos de construção.</div>
+        <a href="#contato" class="area-link">Saiba mais →</a>
+      </div>
+      <div class="area-card">
+        <div class="area-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="area-name">Direito de Família</div>
+        <div class="area-desc">Divórcio, guarda de filhos, inventário, herança e acordos de convivência com foco em soluções humanizadas e eficazes.</div>
+        <a href="#contato" class="area-link">Saiba mais →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-tag" style="color: var(--gold-light)">Nossa Metodologia</div>
+        <h2 class="section-title">Por que escolher<br>o M&A?</h2>
+      </div>
+      <p class="section-subtitle" style="color: rgba(255,255,255,0.5)">Combinamos experiência jurídica sólida com tecnologia e processos modernos para entregar resultados consistentes.</p>
+    </div>
+    <div class="diferenciais-grid">
+      <div class="diferencial-item">
+        <div class="diferencial-num">01</div>
+        <div class="diferencial-title">Atendimento Personalizado</div>
+        <div class="diferencial-desc">Cada cliente tem um advogado responsável dedicado, que acompanha todo o processo de perto e mantém comunicação direta e transparente.</div>
+      </div>
+      <div class="diferencial-item">
+        <div class="diferencial-num">02</div>
+        <div class="diferencial-title">Agilidade Processual</div>
+        <div class="diferencial-desc">Utilizamos plataformas digitais para acompanhamento em tempo real dos processos, com alertas automáticos e relatórios periódicos.</div>
+      </div>
+      <div class="diferencial-item">
+        <div class="diferencial-num">03</div>
+        <div class="diferencial-title">Honorários Transparentes</div>
+        <div class="diferencial-desc">Sem surpresas. Apresentamos um orçamento claro e detalhado antes de qualquer engajamento, com opções de acordo de êxito.</div>
+      </div>
+      <div class="diferencial-item">
+        <div class="diferencial-num">04</div>
+        <div class="diferencial-title">Estratégia Preventiva</div>
+        <div class="diferencial-desc">Nosso foco é evitar litígios antes que ocorram. Identificamos riscos jurídicos antecipadamente para proteger seu patrimônio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Depoimentos</div>
+        <h2 class="section-title">O que dizem<br>nossos clientes</h2>
+      </div>
+      <p class="section-subtitle">A confiança que construímos é medida pela satisfação de quem nos escolheu para defender seus interesses.</p>
+    </div>
+    <div class="testimonials-slider">
+      <div class="testimonials-track" id="testimonials-track">
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">O escritório Monteiro & Associados superou todas as minhas expectativas. Meu processo tributário que parecia perdido foi resolvido em menos de 8 meses, com um resultado excelente. A comunicação era clara e me mantinham sempre informado.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RC</div>
+              <div>
+                <div class="testimonial-name">Ricardo Cavalcante</div>
+                <div class="testimonial-role">CEO, Grupo Nexus</div>
+              </div>
+              <div class="testimonial-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">Contratei para um processo trabalhista delicado e fui surpreendida pelo profissionalismo e pelo cuidado humano da equipe. Terminamos com um acordo excelente sem precisar ir a julgamento. Recomendo sem hesitar.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AM</div>
+              <div>
+                <div class="testimonial-name">Ana Moura</div>
+                <div class="testimonial-role">Diretora RH, FinTech Brasil</div>
+              </div>
+              <div class="testimonial-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-quote">"</div>
+            <p class="testimonial-text">A assessoria empresarial nos ajudou a estruturar nossa sociedade de forma segura e economizar significativamente em impostos. Trabalho com eles há 6 anos e é minha principal recomendação para qualquer empresário.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">FT</div>
+              <div>
+                <div class="testimonial-name">Fernando Torres</div>
+                <div class="testimonial-role">Sócio, Construtora Viva</div>
+              </div>
+              <div class="testimonial-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prev-btn">&#8592;</button>
+      <div class="slider-dots" id="slider-dots">
+        <div class="slider-dot active" data-index="0"></div>
+        <div class="slider-dot" data-index="1"></div>
+        <div class="slider-dot" data-index="2"></div>
+      </div>
+      <button class="slider-btn" id="next-btn">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Dúvidas Frequentes</div>
+        <h2 class="section-title">Perguntas<br>Frequentes</h2>
+      </div>
+      <p class="section-subtitle">Respondemos as principais dúvidas dos nossos clientes para que você tome decisões com mais clareza.</p>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          A primeira consulta é realmente gratuita?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">Sim! Oferecemos uma consulta inicial gratuita de até 45 minutos para que possamos entender seu caso, avaliar as melhores estratégias e apresentar uma proposta de honorários sem compromisso. Basta agendar pelo formulário de contato ou WhatsApp.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Quanto tempo leva um processo judicial?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">Depende muito da área e da complexidade do caso. Processos trabalhistas podem durar de 6 meses a 2 anos. Processos cíveis e tributários, de 1 a 5 anos. Sempre buscamos soluções extrajudiciais que resolvem mais rapidamente, e te informamos um prazo realista antes de iniciarmos.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Como funcionam os honorários?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">Trabalhamos com honorários fixos mensais (retainer) para assessoria contínua, honorários por êxito (percentual do valor recuperado) ou honorários fixos por projeto. Antes de qualquer trabalho, apresentamos um contrato claro com todas as condições. Sem surpresas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Atendem empresas de fora de Curitiba?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">Sim! Atendemos clientes em todo o Brasil. Realizamos reuniões por videoconferência, assinamos documentos digitalmente e mantemos comunicação ativa por canais de sua preferência. Para demandas em outros estados, temos parceiros de confiança nos principais centros.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          Posso acompanhar meu processo online?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">Sim. Utilizamos uma plataforma de gestão jurídica onde você pode acessar o andamento do seu processo 24/7, visualizar documentos, prazos e próximas etapas. Além disso, enviamos relatórios mensais por e-mail com resumo das atividades.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          O escritório atende pessoas físicas?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">Sim! Apesar da especialização em direito empresarial, também atendemos pessoas físicas em casos de direito civil, família, trabalhista e imobiliário. Entre em contato para verificar se seu caso se enquadra nas nossas áreas de atuação.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SÓCIOS -->
+<section id="socios">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Nossa Equipe</div>
+        <h2 class="section-title">Os Sócios<br>Fundadores</h2>
+      </div>
+      <p class="section-subtitle">Conheça os advogados que lideram o escritório com décadas de experiência e reconhecimento no mercado jurídico.</p>
+    </div>
+    <div class="socios-grid">
+      <div class="socio-card">
+        <div class="socio-photo">
+          <span class="socio-initials">DM</span>
+          <div class="socio-photo-overlay"></div>
+        </div>
+        <div class="socio-body">
+          <div class="socio-name">Dr. Daniel Monteiro</div>
+          <div class="socio-role">Sócio-Fundador · Direito Empresarial</div>
+          <p class="socio-bio">Mestre em Direito Empresarial pela PUC-PR, com 22 anos de experiência em reestruturação societária, M&A e contencioso estratégico. Professor e palestrante em conferências nacionais.</p>
+          <span class="socio-oab">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            OAB/PR 28.471
+          </span>
+        </div>
+      </div>
+      <div class="socio-card">
+        <div class="socio-photo">
+          <span class="socio-initials">CA</span>
+          <div class="socio-photo-overlay"></div>
+        </div>
+        <div class="socio-body">
+          <div class="socio-name">Dra. Camila Andrade</div>
+          <div class="socio-role">Sócia · Direito Tributário & Compliance</div>
+          <p class="socio-bio">Especialista em planejamento tributário e compliance pela FGV-SP. 18 anos de atuação em direito fiscal com foco em contencioso administrativo e judicial tributário.</p>
+          <span class="socio-oab">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            OAB/PR 34.882
+          </span>
+        </div>
+      </div>
+      <div class="socio-card">
+        <div class="socio-photo">
+          <span class="socio-initials">RS</span>
+          <div class="socio-photo-overlay"></div>
+        </div>
+        <div class="socio-body">
+          <div class="socio-name">Dr. Rafael Souza</div>
+          <div class="socio-role">Sócio · Trabalhista & Cível</div>
+          <p class="socio-bio">Especialista em Direito do Trabalho pela UFPR com LLM em Mediação e Arbitragem. 15 anos de experiência em litígios complexos e soluções negociadas para grandes corporações.</p>
+          <span class="socio-oab">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            OAB/PR 41.209
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div>
+    <div class="section-tag" style="justify-content: center; color: var(--gold-light); margin-bottom: 1rem">Inicie Agora</div>
+    <h2 class="cta-title">Sua solução jurídica<br>começa com uma conversa.</h2>
+    <p class="cta-sub">Consulta inicial gratuita. Sem compromisso. Resposta em até 2 horas.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-primary" id="btn-agendar-cta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Agendar Consulta Gratuita
+      </a>
+      <a href="https://wa.me/5541999999999" class="btn-outline" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar pelo WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Fale Conosco</div>
+        <h2 class="section-title">Entre em<br>Contato</h2>
+      </div>
+      <p class="section-subtitle">Preencha o formulário e retornaremos em até 2 horas. Ou use um de nossos canais diretos.</p>
+    </div>
+    <div class="contato-grid">
+      <div>
+        <div class="contato-info-item">
+          <div class="contato-info-icon">📍</div>
+          <div>
+            <div class="contato-info-label">Endereço</div>
+            <div class="contato-info-value">Rua XV de Novembro, 1234, 8º andar<br>Centro Cívico, Curitiba — PR</div>
+          </div>
+        </div>
+        <div class="contato-info-item">
+          <div class="contato-info-icon">📞</div>
+          <div>
+            <div class="contato-info-label">Telefone</div>
+            <div class="contato-info-value">(41) 3322-5544</div>
+          </div>
+        </div>
+        <div class="contato-info-item">
+          <div class="contato-info-icon">✉️</div>
+          <div>
+            <div class="contato-info-label">E-mail</div>
+            <div class="contato-info-value">contato@monteiroassociados.adv.br</div>
+          </div>
+        </div>
+        <div class="contato-info-item">
+          <div class="contato-info-icon">⏰</div>
+          <div>
+            <div class="contato-info-label">Horário</div>
+            <div class="contato-info-value">Seg–Sex: 8h às 18h<br>Sáb: 9h às 12h</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="nome">Nome Completo</label>
+            <input class="form-input" type="text" id="nome" placeholder="Seu nome">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="assunto">Assunto</label>
+            <input class="form-input" type="text" id="assunto" placeholder="Ex: Consultoria Tributária">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label" for="mensagem">Mensagem</label>
+            <textarea class="form-textarea" id="mensagem" placeholder="Descreva brevemente sua necessidade..."></textarea>
+          </div>
+        </div>
+        <button class="btn-submit" onclick="handleFormSubmit()">Enviar Mensagem</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family: var(--serif); font-size: 1.1rem; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem;">Monteiro & Associados Advocacia</p>
+  <p>OAB/PR — CNPJ 12.345.678/0001-90 · Todos os direitos reservados © 2025</p>
+  <p style="margin-top: 0.5rem">Feito por empresa Sillo em Curitiba, Paraná.</p>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/5541999999999" id="whatsapp-btn" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="whatsapp-badge">1</span>
+</a>
+
+<!-- MOBILE ACTION BAR -->
+<div id="mobile-action-bar">
+  <a href="tel:+554133225544" class="mobile-action-btn mobile-call">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.1 11.74a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+    Ligar Agora
+  </a>
+  <a href="https://wa.me/5541999999999" class="mobile-action-btn mobile-whatsapp" target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay">
+  <div id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">Agendar Consulta</div>
+        <div class="modal-subtitle">Gratuita · Sem compromisso · Resposta em 2h</div>
+      </div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <label class="modal-label">Nome Completo</label>
+        <input type="text" class="modal-input" placeholder="Seu nome">
+      </div>
+      <div class="modal-field">
+        <label class="modal-label">WhatsApp / Telefone</label>
+        <input type="tel" class="modal-input" placeholder="(41) 9 0000-0000">
+      </div>
+      <div class="modal-field">
+        <label class="modal-label">Área de interesse</label>
+        <select class="modal-select">
+          <option value="">Selecione a área</option>
+          <option>Direito Empresarial</option>
+          <option>Direito Civil</option>
+          <option>Direito Tributário</option>
+          <option>Direito do Trabalho</option>
+          <option>Direito Imobiliário</option>
+          <option>Direito de Família</option>
+          <option>Outra</option>
+        </select>
+      </div>
+      <button class="modal-btn" onclick="handleModalSubmit()">Confirmar Agendamento</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Progress Bar
+  const progressBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progressBar.style.width = pct + '%';
+  });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Hamburger + Drawer
+  const hamburger = document.getElementById('hamburger');
+  const drawer = document.getElementById('side-drawer');
+  const overlay = document.getElementById('drawer-overlay');
+
+  function openDrawer() {
+    hamburger.classList.add('open');
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    hamburger.classList.remove('open');
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', () => {
+    if (drawer.classList.contains('open')) closeDrawer();
+    else openDrawer();
+  });
+
+  overlay.addEventListener('click', closeDrawer);
+
+  document.querySelectorAll('.drawer-link').forEach(link => {
+    link.addEventListener('click', () => {
+      closeDrawer();
+    });
+  });
+
+  // Modal
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modalClose = document.getElementById('modal-close');
+
+  function openModal() { modalOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal() { modalOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+
+  document.getElementById('btn-agendar-nav').addEventListener('click', e => { e.preventDefault(); openModal(); });
+  document.getElementById('btn-agendar-hero').addEventListener('click', e => { e.preventDefault(); openModal(); });
+  document.getElementById('btn-agendar-cta').addEventListener('click', e => { e.preventDefault(); openModal(); });
+  document.getElementById('btn-agendar-drawer').addEventListener('click', e => { e.preventDefault(); closeDrawer(); setTimeout(openModal, 350); });
+  modalClose.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+
+  function handleModalSubmit() {
+    const inputs = document.querySelectorAll('#modal .modal-input, #modal .modal-select');
+    let valid = true;
+    inputs.forEach(i => { if (!i.value.trim()) { i.style.borderColor = '#e53e3e'; valid = false; } else { i.style.borderColor = ''; } });
+    if (!valid) return;
+    const btn = document.querySelector('.modal-btn');
+    btn.textContent = 'Agendamento confirmado ✓';
+    btn.style.background = '#48bb78';
+    setTimeout(closeModal, 1800);
+  }
+
+  function handleFormSubmit() {
+    const nome = document.getElementById('nome').value.trim();
+    const assunto = document.getElementById('assunto').value.trim();
+    const msg = document.getElementById('mensagem').value.trim();
+    const btn = document.querySelector('.btn-submit');
+    if (!nome || !assunto || !msg) {
+      btn.textContent = 'Preencha todos os campos';
+      btn.style.background = '#e53e3e';
+      setTimeout(() => { btn.textContent = 'Enviar Mensagem'; btn.style.background = ''; }, 2000);
+      return;
+    }
+    btn.textContent = 'Mensagem enviada ✓';
+    btn.style.background = '#48bb78';
+    setTimeout(() => { btn.textContent = 'Enviar Mensagem'; btn.style.background = ''; document.getElementById('nome').value=''; document.getElementById('assunto').value=''; document.getElementById('mensagem').value=''; }, 2500);
+  }
+
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Testimonials Slider
+  const track = document.getElementById('testimonials-track');
+  const dots = document.querySelectorAll('.slider-dot');
+  let current = 0;
+  const total = 3;
+
+  function goTo(idx) {
+    current = (idx + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('prev-btn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('next-btn').addEventListener('click', () => goTo(current + 1));
+  dots.forEach(d => d.addEventListener('click', () => goTo(parseInt(d.dataset.index))));
+
+  // Auto-advance slider
+  setInterval(() => goTo(current + 1), 5000);
+</script>
+</body>
+</html>
